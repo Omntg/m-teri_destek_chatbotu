@@ -75,12 +75,6 @@ def chat_endpoint():
         print(f"Frontend session_id göndermedi, yeni oluşturuldu: {session_id}")
 
     print(f"Kullanıcı ({session_id}): {user_message}")
-
-    # Dialogflow'a mesajı gönder ve yanıtı al
-    # Dikkat: detect_intent_texts fonksiyonu DIALOGFLOW_PROJECT_ID ve DIALOGFLOW_LANGUAGE_CODE'u global olarak kullanıyor.
-    # Eğer bu değişkenler fonksiyon içinde tanımlanmadıysa, globalden alacaktır.
-    # Daha iyi bir pratik, bu değerleri fonksiyona parametre olarak geçmektir.
-    # Ancak mevcut DIALOGFLOW_PROJECT_ID ve DIALOGFLOW_LANGUAGE_CODE global tanımları iş görecektir.
     
     bot_response = detect_intent_texts(DIALOGFLOW_PROJECT_ID, session_id, user_message, DIALOGFLOW_LANGUAGE_CODE)
     
@@ -88,10 +82,6 @@ def chat_endpoint():
     
     return jsonify(bot_response)
 
-# backend/app.py
-# ... (önceki importlarınız ve Firebase başlatma kodunuz aynı kalacak)
-# ... (DIALOGFLOW_PROJECT_ID ve DIALOGFLOW_LANGUAGE_CODE tanımlarınız aynı kalacak)
-# ... (home, detect_intent_texts, chat_endpoint fonksiyonlarınız aynı kalacak)
 
 @app.route('/webhook', methods=['POST'])
 def webhook():
@@ -120,16 +110,7 @@ def webhook():
         order_doc = order_ref.get()
 
         if not order_doc.exists:
-            # Kullanıcıya sipariş numarasını kontrol etmesini söyleyen bir mesaj ve context'i temizleme seçeneği eklenebilir.
-            # Şimdilik sadece sipariş bulunamadı mesajı veriyoruz.
-            # İsteğe bağlı olarak, burada outputContexts göndererek order_active_context'i sıfırlayabilirsiniz:
-            # return jsonify({
-            #     "fulfillmentText": f"{order_id} numaralı sipariş bulunamadı. Lütfen sipariş numaranızı kontrol edin.",
-            #     "outputContexts": [{
-            #         "name": f"projects/{DIALOGFLOW_PROJECT_ID}/agent/sessions/{req.get('session').split('/')[-1]}/contexts/order_active_context",
-            #         "lifespanCount": 0
-            #     }]
-            # })
+          
             return jsonify({"fulfillmentText": f"{order_id} numaralı sipariş bulunamadı. Lütfen sipariş numaranızı kontrol edin."})
         
         order_data = order_doc.to_dict()
