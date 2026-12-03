@@ -1,8 +1,16 @@
 # Müşteri Destek Chatbotu
 
-Türkçe e-ticaret sipariş sorgularını yanıtlayan bir müşteri destek prototipi. Kullanıcı sipariş durumu, ürünler, teslimat adresi ve taşıyıcı hakkında yazılı veya sesli soru sorabilir. Flask, Dialogflow ve Cloud Firestore arasındaki iletişimi yönetir.
+| Başlık | Açıklama |
+| --- | --- |
+| **Projenin amacı** | Sipariş takibi ve teslimat sorularını Türkçe, tek bir sohbet arayüzünde yanıtlamak. |
+| **Ne yapar?** | Yazılı ve sesli sorguları alır. Sipariş durumu, ürünler, adres ve taşıyıcı bilgilerini getirir. |
+| **Kullanılan teknolojiler** | Python, Flask, Dialogflow ES, Cloud Firestore, HTML, CSS, JavaScript, Web Speech API |
 
 <img src="chatbot_frontend.png" alt="Sipariş takibi, genel yardım ve sipariş detayları seçenekleri olan sohbet arayüzü" width="560">
+
+## Mimari
+
+Tarayıcı → Flask sohbet API’si → Dialogflow oturumu. Sipariş sorgularında Dialogflow, Flask webhook’unu çağırır. Webhook, Firestore’dan ilgili siparişi okuyup yanıtı sohbete döndürür.
 
 ## Nasıl çalışıyor?
 
