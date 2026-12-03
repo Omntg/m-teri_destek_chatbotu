@@ -12,6 +12,10 @@
 
 Tarayıcı → Flask sohbet API’si → Dialogflow oturumu. Sipariş sorgularında Dialogflow, Flask webhook’unu çağırır. Webhook, Firestore’dan ilgili siparişi okuyup yanıtı sohbete döndürür.
 
+## Arayüz ve yanıt
+
+Yukarıdaki ekran görüntüsü uygulamanın açılış ekranını gösterir. Sohbetten bir sipariş sorgusu gönderildiğinde arayüz, Flask API’sinin döndürdüğü `fulfillmentText` alanını bot mesajı olarak gösterir. Sesli sorgu seçeneği konuşmayı metne dönüştürerek aynı akışı kullanır.
+
 ## Nasıl çalışıyor?
 
 1. [Web arayüzü](index.html) yazılı mesajı veya tarayıcının konuşma tanıma özelliğinden gelen metni oturum kimliğiyle birlikte Flask’a gönderir.
