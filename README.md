@@ -6,7 +6,7 @@
 | **Ne yapar?** | Yazılı ve sesli sorguları alır. Sipariş durumu, ürünler, adres ve taşıyıcı bilgilerini getirir. |
 | **Kullanılan teknolojiler** | Python, Flask, Dialogflow ES, Cloud Firestore, HTML, CSS, JavaScript, Web Speech API |
 
-<img src="chatbot_frontend.png" alt="Sipariş takibi, genel yardım ve sipariş detayları seçenekleri olan sohbet arayüzü" width="560">
+<img src="docs/images/chatbot_frontend.png" alt="Sipariş takibi, genel yardım ve sipariş detayları seçenekleri olan sohbet arayüzü" width="560">
 
 ## Mimari
 
@@ -27,6 +27,10 @@ Yukarıdaki ekran görüntüsü uygulamanın açılış ekranını gösterir. So
 | `GET /` | Flask sunucusunun çalıştığını gösterir. |
 | `POST /chat` | `message` ve isteğe bağlı `session_id` alır, Dialogflow yanıtını döndürür. |
 | `POST /webhook` | Dialogflow fulfillment isteğini işleyerek `fulfillmentText` döndürür. |
+
+## Klasör yapısı
+
+`app.py` Flask API’sini, `index.html` tarayıcı arayüzünü, `populate_firestore.py` geliştirme verisi betiğini içerir. Arayüz görselleri ve akış diyagramı `docs/images/` dizinindedir.
 
 ## Yerel çalıştırma
 
