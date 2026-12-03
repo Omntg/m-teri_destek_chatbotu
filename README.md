@@ -1,0 +1,30 @@
+# Müşteri Destek Chatbotu
+
+Türkçe e-ticaret sipariş sorgularını yanıtlayan bir müşteri destek prototipi. Kullanıcı sipariş durumu, ürünler, teslimat adresi ve taşıyıcı hakkında yazılı veya sesli soru sorabilir. Flask, Dialogflow ve Cloud Firestore arasındaki iletişimi yönetir.
+
+<img src="chatbot_frontend.png" alt="Sipariş takibi, genel yardım ve sipariş detayları seçenekleri olan sohbet arayüzü" width="560">
+
+## Nasıl çalışıyor?
+
+1. [Web arayüzü](index.html) yazılı mesajı veya tarayıcının konuşma tanıma özelliğinden gelen metni oturum kimliğiyle birlikte Flask’a gönderir.
+2. Flask, mesajı Dialogflow oturumuna iletir. Dialogflow kullanıcının amacını belirler ve yapılandırılan sipariş sorgularında fulfillment webhook’unu çağırır.
+3. Webhook, sipariş numarasıyla Firestore’daki `orders` koleksiyonunu sorgular. Yanıtı ilgili sipariş alanından oluşturur ve aynı sohbet oturumuna geri döndürür.
+
+| Uç nokta | İşlev |
+| --- | --- |
+| `GET /` | Flask sunucusunun çalıştığını gösterir. |
+| `POST /chat` | `message` ve isteğe bağlı `session_id` alır, Dialogflow yanıtını döndürür. |
+| `POST /webhook` | Dialogflow fulfillment isteğini işleyerek `fulfillmentText` döndürür. |
+
+## Yerel çalıştırma
+
+1. Dialogflow ES ajanını Türkçe olarak yapılandırın. Sipariş takibi ve detay intent’leri için `order_id` parametresini ve Flask webhook’unu bağlayın. Kodun beklediği intent adları [app.py](app.py) içinde yer alır.
+2. Firestore projesi oluşturun. Kendi geliştirme hizmet hesabı dosyanızı uygulamanın beklediği `serviceAccountKey.json` yoluna yerelde koyun ve [app.py](app.py) dosyasındaki Dialogflow proje kimliğini kendi projenize ayarlayın. Kimlik bilgilerini Git dışında tutun.
+3. Arka ucu başlatın ve [index.html](index.html) dosyasını tarayıcıda açın. Arayüz varsayılan olarak `http://localhost:5000` adresine bağlanır.
+
+```bash
+python -m pip install -r requirements.txt
+python -m flask --app app run
+```
+
+[populate_firestore.py](populate_firestore.py) geliştirme için Firestore’a deneme siparişleri ekler. Dialogflow’un sipariş sorgularını işleyebilmesi için webhook adresinin Dialogflow tarafından erişilebilir olması gerekir. Prototip deneme siparişleriyle çalışmak üzere hazırlanmıştır. Gerçek siparişlere açılmadan önce müşteri kimliğinin ve sipariş sahipliğinin doğrulanması gerekir.
