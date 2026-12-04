@@ -28,7 +28,11 @@ sequenceDiagram
 
 Dialogflow konuşmanın bağlamını taşır. Flask, hem tarayıcıya sunulan sohbet API’sini hem de Firestore sipariş sorgusunu yapan fulfillment webhook’unu çalıştırır.
 
-## Arayüz ve yanıt
+## Sipariş sorgusu ne zaman çalışır?
+
+Uygulamanın amacı, müşterinin bir sipariş kaydını sohbetten sorgulayabilmesidir. Tarayıcı, her mesaj gönderildiğinde metni ve oturum kimliğini Flask’a iletir. Genel yardım gibi mesajları Dialogflow karşılayabilir. Sipariş durumu, ürünler, teslimat adresi veya taşıyıcı bilgisi gerektiğinde Dialogflow, Flask webhook’unu çağırır ve Firestore kaydı o anda okunur.
+
+### Arayüz ve yanıt
 
 Yukarıdaki ekran görüntüsü uygulamanın açılış ekranını gösterir. Sohbetten bir sipariş sorgusu gönderildiğinde arayüz, Flask API’sinin döndürdüğü `fulfillmentText` alanını bot mesajı olarak gösterir. Sesli sorgu seçeneği konuşmayı metne dönüştürerek aynı akışı kullanır.
 
